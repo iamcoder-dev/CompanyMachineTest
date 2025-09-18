@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Routine Tracker</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(to right, #4b6cb7, #182848);
+            color: white;
+            padding: 25px 30px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .routine-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 30px;
+        }
+        
+        .time-block {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-left: 5px solid #4b6cb7;
+        }
+        
+        .time-block:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .time {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #4b6cb7;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .time i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .activity {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #182848;
+        }
+        
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+        
+        .tag {
+            background: #eef1f8;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #4b6cb7;
+        }
+        
+        .current-time {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            border-top: 1px solid #eaeaea;
+            font-size: 1.2rem;
+            color: #4b6cb7;
+            font-weight: 600;
+        }
+        
+        .workout { border-left-color: #ff6b6b; }
+        .work { border-left-color: #4ecdc4; }
+        .teaching { border-left-color: #ffd166; }
+        .walk { border-left-color: #6a0572; }
+        
+        .workout .time { color: #ff6b6b; }
+        .work .time { color: #4ecdc4; }
+        .teaching .time { color: #ffd166; }
+        .walk .time { color: #6a0572; }
+        
+        @media (max-width: 768px) {
+            .routine-container {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Daily Routine</h1>
+            <p class="subtitle">Stay focused and productive with a structured schedule</p>
+        </header>
+        
+        <div class="routine-container">
+            <div class="time-block workout">
+                <div class="time"><i class="fas fa-running"></i> 6:00 AM – 7:30 AM</div>
+                <div class="activity">Workout</div>
+                <p>Morning exercise to boost energy and focus for the day</p>
+                <div class="tags">
+                    <span class="tag">Fitness</span>
+                    <span class="tag">Health</span>
+                </div>
+            </div>
+            
+            <div class="time-block work">
+                <div class="time"><i class="fas fa-laptop-code"></i> 8:30 AM – 11:00 AM</div>
+                <div class="activity">Work (office/projects)</div>
+                <p>Focused work time for important projects and tasks</p>
+                <div class="tags">
+                    <span class="tag">Focus</span>
+                    <span class="tag">Productivity</span>
+                </div>
+            </div>
+            
+            <div class="time-block teaching">
+                <div class="time"><i class="fas fa-chalkboard-teacher"></i> 11:30 AM – 2:30 PM</div>
+                <div class="activity">Teaching (school)</div>
+                <p>Sharing knowledge and educating students</p>
+                <div class="tags">
+                    <span class="tag">Education</span>
+                    <span class="tag">Mentoring</span>
+                </div>
+            </div>
+            
+            <div class="time-block work">
+                <div class="time"><i class="fas fa-laptop"></i> 3:00 PM – 4:30 PM</div>
+                <div class="activity">Work (office/projects)</div>
+                <p>Second work session to complete daily objectives</p>
+                <div class="tags">
+                    <span class="tag">Deep Work</span>
+                    <span class="tag">Tasks</span>
+                </div>
+            </div>
+            
+            <div class="time-block walk">
+                <div class="time"><i class="fas fa-walking"></i> 5:00 PM – 7:00 PM</div>
+                <div class="activity">Walk / light workout</div>
+                <p>Evening activity to refresh mind and body</p>
+                <div class="tags">
+                    <span class="tag">Relaxation</span>
+                    <span class="tag">Fitness</span>
+                </div>
+            </div>
+            
+            <div class="time-block work">
+                <div class="time"><i class="fas fa-code"></i> 7:00 PM – 9:30 PM</div>
+                <div class="activity">Work (office/projects / coding practice)</div>
+                <p>Evening skill development and project work</p>
+                <div class="tags">
+                    <span class="tag">Learning</span>
+                    <span class="tag">Coding</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="current-time">
+            <i class="fas fa-clock"></i> Current Time: <span id="time"></span>
+        </div>
+    </div>
+
+    <script>
+        function updateTime() {
+            const now = new Date();
+            const timeEl = document.getElementById('time');
+            timeEl.textContent = now.toLocaleTimeString();
+        }
+        
+        setInterval(updateTime, 1000);
+        updateTime();
+    </script>
+</body>
+</html>
